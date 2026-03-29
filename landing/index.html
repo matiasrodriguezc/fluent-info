@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fluent AI - Autonomous Data Intelligence Platform</title>
+    <link rel="icon" type="image/svg+xml" href="./assets/fluent-logo.svg">
+    <link rel="stylesheet" href="./styles.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        background: 'var(--background)',
+                        foreground: 'var(--foreground)',
+                        primary: 'var(--primary)',
+                        'primary-foreground': 'var(--primary-foreground)',
+                        secondary: 'var(--secondary)',
+                        'secondary-foreground': 'var(--secondary-foreground)',
+                        muted: 'var(--muted)',
+                        'muted-foreground': 'var(--muted-foreground)',
+                        accent: 'var(--accent)',
+                        'accent-foreground': 'var(--accent-foreground)',
+                        border: 'var(--border)',
+                        input: 'var(--input)',
+                        ring: 'var(--ring)',
+                        destructive: 'var(--destructive)',
+                        'destructive-foreground': 'var(--destructive-foreground)',
+                    },
+                    borderRadius: {
+                        lg: 'var(--radius)',
+                        md: 'calc(var(--radius) - 2px)',
+                        sm: 'calc(var(--radius) - 4px)',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="min-h-screen">
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 glass">
+        <div class="container mx-auto px-4 py-4 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <img src="./assets/fluent-logo.svg" alt="Fluent AI" class="h-12 w-auto">
+            </div>
+            <div class="flex items-center gap-4">
+                <button id="theme-toggle" class="p-2 rounded-lg hover:bg-secondary transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                    </svg>
+                </button>
+                <a href="https://fluent-mu.vercel.app/sign-in" class="px-4 py-2 text-sm font-medium hover:bg-secondary rounded-lg transition-colors">Sign In</a>
+                <a href="https://fluent-mu.vercel.app/sign-up" class="px-4 py-2 bg-primary text-primary-foreground text-sm font-medium rounded-lg hover:bg-primary/90 transition-colors">Get Started</a>
+                <a href="https://matiasrodriguezc.github.io/portfolio/" target="_blank" rel="noopener noreferrer" class="p-2 rounded-lg bg-secondary hover:bg-secondary/80 transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <circle cx="12" cy="12" r="10"/>
+                        <path d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/>
+                    </svg>
+                </a>
+                <a href="https://linkedin.com/in/matiasrodriguezc" target="_blank" rel="noopener noreferrer" class="p-2 rounded-lg bg-secondary hover:bg-secondary/80 transition-colors">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                    </svg>
+                </a>
+                <a href="https://github.com/matiasrodriguezc" target="_blank" rel="noopener noreferrer" class="p-2 rounded-lg bg-secondary hover:bg-secondary/80 transition-colors">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                    </svg>
+                </a>
+                <a href="mailto:matiasrodriguezc01@gmail.com" class="p-2 rounded-lg bg-secondary hover:bg-secondary/80 transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="pt-24 pb-20 px-4">
+        <div class="container mx-auto text-center max-w-5xl">
+            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-secondary text-sm font-medium mb-8 animate-float-in">
+                Autonomous Data Intelligence Platform
+            </div>
+            <h1 class="text-5xl md:text-7xl font-bold mb-8 animate-float-in stagger-1">
+                Bridge the Gap Between<br>
+                <span class="gradient-text">Data and Decisions</span>
+            </h1>
+            <p class="text-xl text-muted-foreground mb-12 max-w-3xl mx-auto leading-relaxed animate-float-in stagger-2">
+                Fluent AI uses a multi-agent orchestrator to analyze, visualize, and reason over your enterprise data in real-time.
+                Unlike static BI tools, we provide autonomous insights powered by advanced AI.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-6 justify-center animate-float-in stagger-3">
+                <a href="https://fluent-mu.vercel.app/sign-up" class="px-8 py-4 bg-primary text-primary-foreground font-semibold rounded-xl hover:bg-primary/90 transition-all duration-300 hover:scale-105 inline-flex items-center gap-2">
+                    Start Free Trial
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                    </svg>
+                </a>
+                <a href="https://fluent-mu.vercel.app/sign-in" class="px-8 py-4 border border-border bg-background hover:bg-secondary font-semibold rounded-xl transition-all duration-300 hover:scale-105">Sign In</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Architecture Overview -->
+    <section class="py-20 px-4 bg-secondary/30">
+        <div class="container mx-auto max-w-6xl">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4">Decoupled Agentic Architecture</h2>
+                <p class="text-lg text-muted-foreground max-w-2xl mx-auto">
+                    Built for extreme isolation, stateful reasoning, and high-performance streaming
+                </p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="text-center p-6 rounded-2xl bg-background border border-border hover:border-primary/20 transition-colors">
+                    <div class="w-16 h-16 bg-primary/10 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-8 h-8 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Frontend Layer</h3>
+                    <p class="text-muted-foreground">Next.js 16 + React 19 with real-time SSE streaming</p>
+                </div>
+                <div class="text-center p-6 rounded-2xl bg-background border border-border hover:border-primary/20 transition-colors">
+                    <div class="w-16 h-16 bg-primary/10 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-8 h-8 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2m-2-4h.01M17 16h.01"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Backend Orchestrator</h3>
+                    <p class="text-muted-foreground">FastAPI with LangGraph for multi-agent coordination</p>
+                </div>
+                <div class="text-center p-6 rounded-2xl bg-background border border-border hover:border-primary/20 transition-colors">
+                    <div class="w-16 h-16 bg-primary/10 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-8 h-8 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Data Layer</h3>
+                    <p class="text-muted-foreground">Multi-tenant PostgreSQL + Pinecone vector search</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Core Features -->
+    <section class="py-20 px-4">
+        <div class="container mx-auto max-w-6xl">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4">Core Capabilities</h2>
+                <p class="text-lg text-muted-foreground">Everything you need for autonomous data intelligence</p>
+            </div>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="p-8 rounded-2xl bg-background border border-border hover:border-primary/20 transition-all duration-300 hover:shadow-lg">
+                    <div class="w-14 h-14 bg-primary/10 rounded-xl flex items-center justify-center mb-6">
+                        <svg class="w-7 h-7 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-semibold mb-4">Intelligent Data Hub</h3>
+                    <p class="text-muted-foreground mb-4 leading-relaxed">
+                        Dynamic ingestion of CSV, Excel, PDFs with auto-profiling and metadata generation for accurate AI analysis.
+                    </p>
+                    <ul class="space-y-2 text-sm text-muted-foreground">
+                        <li>• Automatic type inference and schema creation</li>
+                        <li>• Real-time data profiling and statistics</li>
+                        <li>• Support for structured and unstructured data</li>
+                    </ul>
+                </div>
+
+                <div class="p-8 rounded-2xl bg-background border border-border hover:border-primary/20 transition-all duration-300 hover:shadow-lg">
+                    <div class="w-14 h-14 bg-primary/10 rounded-xl flex items-center justify-center mb-6">
+                        <svg class="w-7 h-7 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-semibold mb-4">AI-Driven Visualizer</h3>
+                    <p class="text-muted-foreground mb-4 leading-relaxed">
+                        Generate responsive charts and dashboards using Chart.js configurations, with persistent widget storage.
+                    </p>
+                    <ul class="space-y-2 text-sm text-muted-foreground">
+                        <li>• Automatic chart type selection</li>
+                        <li>• Interactive dashboard builder</li>
+                        <li>• Real-time data visualization</li>
+                    </ul>
+                </div>
+
+                <div class="p-8 rounded-2xl bg-background border border-border hover:border-primary/20 transition-all duration-300 hover:shadow-lg">
+                    <div class="w-14 h-14 bg-primary/10 rounded-xl flex items-center justify-center mb-6">
+                        <svg class="w-7 h-7 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-semibold mb-4">Hybrid RAG Engine</h3>
+                    <p class="text-muted-foreground mb-4 leading-relaxed">
+                        Combine quantitative SQL data with qualitative vector search on unstructured documents for comprehensive insights.
+                    </p>
+                    <ul class="space-y-2 text-sm text-muted-foreground">
+                        <li>• Semantic search across PDFs and documents</li>
+                        <li>• Cross-referencing structured and unstructured data</li>
+                        <li>• Context-aware question answering</li>
+                    </ul>
+                </div>
+
+                <div class="p-8 rounded-2xl bg-background border border-border hover:border-primary/20 transition-all duration-300 hover:shadow-lg">
+                    <div class="w-14 h-14 bg-primary/10 rounded-xl flex items-center justify-center mb-6">
+                        <svg class="w-7 h-7 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-semibold mb-4">Multi-Tenant Security</h3>
+                    <p class="text-muted-foreground mb-4 leading-relaxed">
+                        Schema-level isolation ensures absolute data privacy with input safety envelopes and secure tool execution.
+                    </p>
+                    <ul class="space-y-2 text-sm text-muted-foreground">
+                        <li>• Physical schema separation per user</li>
+                        <li>• Input sanitization and safety checks</li>
+                        <li>• Zero data bleed between tenants</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Advanced Features -->
+    <section class="py-20 px-4 bg-secondary/30">
+        <div class="container mx-auto max-w-6xl">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4">Advanced Intelligence</h2>
+                <p class="text-lg text-muted-foreground">State-of-the-art AI capabilities for enterprise data</p>
+            </div>
+            <div class="grid md:grid-cols-4 gap-8">
+                <div class="p-6 rounded-2xl bg-background border border-border">
+                    <h3 class="text-xl font-semibold mb-3">Stateful Multi-Turn Conversations</h3>
+                    <p class="text-muted-foreground text-sm leading-relaxed">
+                        Resume context across sessions with AsyncPostgresSaver. Remember previous queries and maintain conversation flow.
+                    </p>
+                </div>
+                <div class="p-6 rounded-2xl bg-background border border-border">
+                    <h3 class="text-xl font-semibold mb-3">Autonomous Tool Selection</h3>
+                    <p class="text-muted-foreground text-sm leading-relaxed">
+                        Gemini 1.5 Pro with 1M+ token context for intelligent planning and automatic tool calling.
+                    </p>
+                </div>
+                <div class="p-6 rounded-2xl bg-background border border-border">
+                    <h3 class="text-xl font-semibold mb-3">Real-Time Telemetry</h3>
+                    <p class="text-muted-foreground text-sm leading-relaxed">
+                        Comprehensive logging of token usage, tool latency, and user feedback for continuous improvement.
+                    </p>
+                </div>
+                <div class="p-6 rounded-2xl bg-background border border-border">
+                    <h3 class="text-xl font-semibold mb-3">Error Recovery</h3>
+                    <p class="text-muted-foreground text-sm leading-relaxed">
+                        Automatic error handling and state transitions when tools fail or unexpected conditions occur.
+                    </p>
+                </div>
+                <div class="p-6 rounded-2xl bg-background border border-border">
+                    <h3 class="text-xl font-semibold mb-3">Dynamic SQL Generation</h3>
+                    <p class="text-muted-foreground text-sm leading-relaxed">
+                        Context-aware SQL query generation based on your data schema and conversation history.
+                    </p>
+                </div>
+                <div class="p-6 rounded-2xl bg-background border border-border">
+                    <h3 class="text-xl font-semibold mb-3">Production Ready</h3>
+                    <p class="text-muted-foreground text-sm leading-relaxed">
+                        Deployed on Vercel, Render, and Neon with automated migrations and global low-latency serving.
+                    </p>
+                </div>
+                <div class="p-6 rounded-2xl bg-background border border-border">
+                    <h3 class="text-xl font-semibold mb-3">Predictive Forecasting</h3>
+                    <p class="text-muted-foreground text-sm leading-relaxed">
+                        AI-powered time series analysis and forecasting for trend prediction and business planning.
+                    </p>
+                </div>
+                <div class="p-6 rounded-2xl bg-background border border-border">
+                    <h3 class="text-xl font-semibold mb-3">Webhook Integrations</h3>
+                    <p class="text-muted-foreground text-sm leading-relaxed">
+                        Automate workflows with real-time webhooks for data updates, alerts, and external system integration.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tech Stack -->
+    <section class="py-20 px-4">
+        <div class="container mx-auto max-w-5xl">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4">Built with Modern Tech</h2>
+                <p class="text-lg text-muted-foreground">Carefully selected technologies for performance and reliability</p>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                <div class="p-6 rounded-2xl bg-background border border-border hover:border-primary/20 transition-colors text-center">
+                    <div class="text-2xl font-bold text-primary mb-2">Next.js 16</div>
+                    <div class="text-sm text-muted-foreground">React 19 Frontend</div>
+                </div>
+                <div class="p-6 rounded-2xl bg-background border border-border hover:border-primary/20 transition-colors text-center">
+                    <div class="text-2xl font-bold text-primary mb-2">FastAPI</div>
+                    <div class="text-sm text-muted-foreground">Python Backend</div>
+                </div>
+                <div class="p-6 rounded-2xl bg-background border border-border hover:border-primary/20 transition-colors text-center">
+                    <div class="text-2xl font-bold text-primary mb-2">LangGraph</div>
+                    <div class="text-sm text-muted-foreground">AI Orchestration</div>
+                </div>
+                <div class="p-6 rounded-2xl bg-background border border-border hover:border-primary/20 transition-colors text-center">
+                    <div class="text-2xl font-bold text-primary mb-2">Gemini 1.5 Pro</div>
+                    <div class="text-sm text-muted-foreground">LLM Engine</div>
+                </div>
+                <div class="p-6 rounded-2xl bg-background border border-border hover:border-primary/20 transition-colors text-center">
+                    <div class="text-2xl font-bold text-primary mb-2">PostgreSQL</div>
+                    <div class="text-sm text-muted-foreground">Multi-Tenant DB</div>
+                </div>
+                <div class="p-6 rounded-2xl bg-background border border-border hover:border-primary/20 transition-colors text-center">
+                    <div class="text-2xl font-bold text-primary mb-2">Pinecone</div>
+                    <div class="text-sm text-muted-foreground">Vector Search</div>
+                </div>
+                <div class="p-6 rounded-2xl bg-background border border-border hover:border-primary/20 transition-colors text-center">
+                    <div class="text-2xl font-bold text-primary mb-2">Chart.js</div>
+                    <div class="text-sm text-muted-foreground">Visualization</div>
+                </div>
+                <div class="p-6 rounded-2xl bg-background border border-border hover:border-primary/20 transition-colors text-center">
+                    <div class="text-2xl font-bold text-primary mb-2">Tailwind CSS</div>
+                    <div class="text-sm text-muted-foreground">Styling</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Use Cases -->
+    <section class="py-20 px-4 bg-secondary/30">
+        <div class="container mx-auto max-w-6xl">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4">Perfect For</h2>
+                <p class="text-lg text-muted-foreground">Industries and use cases that benefit most</p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="p-8 rounded-2xl bg-background border border-border text-center">
+                    <div class="w-16 h-16 bg-blue-100 dark:bg-blue-900/20 rounded-2xl flex items-center justify-center mx-auto mb-6">
+                        <svg class="w-8 h-8 text-blue-600 dark:text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-4">Enterprise Analytics</h3>
+                    <p class="text-muted-foreground">Transform complex business data into actionable insights with AI-powered analysis and visualization.</p>
+                </div>
+                <div class="p-8 rounded-2xl bg-background border border-border text-center">
+                    <div class="w-16 h-16 bg-green-100 dark:bg-green-900/20 rounded-2xl flex items-center justify-center mx-auto mb-6">
+                        <svg class="w-8 h-8 text-green-600 dark:text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-4">Data Science Teams</h3>
+                    <p class="text-muted-foreground">Accelerate research and analysis with intelligent data exploration and automated insight generation.</p>
+                </div>
+                <div class="p-8 rounded-2xl bg-background border border-border text-center">
+                    <div class="w-16 h-16 bg-purple-100 dark:bg-purple-900/20 rounded-2xl flex items-center justify-center mx-auto mb-6">
+                        <svg class="w-8 h-8 text-purple-600 dark:text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-4">Business Intelligence</h3>
+                    <p class="text-muted-foreground">Replace static dashboards with dynamic, conversational data exploration and real-time reporting.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Coming Soon Section -->
+    <section class="py-20 px-4">
+        <div class="container mx-auto max-w-6xl">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4">Coming Soon</h2>
+                <p class="text-lg text-muted-foreground">Enhanced solutions for different business needs</p>
+            </div>
+            <div class="grid md:grid-cols-2 gap-8 max-w-3xl mx-auto">
+                <div class="p-8 rounded-2xl bg-secondary/50 border border-border hover:border-primary/20 transition-all duration-300 hover:shadow-lg relative overflow-hidden">
+                    <div class="absolute top-2 right-2 px-3 py-1 bg-primary/20 text-primary text-xs font-semibold rounded-full">Coming Soon</div>
+                    <div class="mb-6">
+                        <img src="./assets/fluent-plus-logo.svg" alt="Fluent Plus" class="h-16 w-auto">
+                    </div>
+                    <h3 class="text-2xl font-semibold mb-4">Fluent Plus</h3>
+                    <p class="text-muted-foreground leading-relaxed">
+                        Advanced features for growing teams with collaborative workspaces, custom integrations, and priority support.
+                    </p>
+                    <ul class="space-y-2 text-sm text-muted-foreground mt-4">
+                        <li>• Team collaboration tools</li>
+                        <li>• Custom API access</li>
+                        <li>• Priority support</li>
+                        <li>• Advanced analytics</li>
+                    </ul>
+                </div>
+                <div class="p-8 rounded-2xl bg-secondary/50 border border-border hover:border-primary/20 transition-all duration-300 hover:shadow-lg relative overflow-hidden">
+                    <div class="absolute top-2 right-2 px-3 py-1 bg-primary/20 text-primary text-xs font-semibold rounded-full">Coming Soon</div>
+                    <div class="mb-6">
+                        <img src="./assets/fluent-pro-logo.svg" alt="Fluent Pro" class="h-16 w-auto">
+                    </div>
+                    <h3 class="text-2xl font-semibold mb-4">Fluent Pro</h3>
+                    <p class="text-muted-foreground leading-relaxed">
+                        Enterprise-grade solution with white-label capabilities, dedicated infrastructure, and custom SLAs.
+                    </p>
+                    <ul class="space-y-2 text-sm text-muted-foreground mt-4">
+                        <li>• White-label deployment</li>
+                        <li>• Dedicated infrastructure</li>
+                        <li>• Custom SLAs</li>
+                        <li>• 24/7 Premium support</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-20 px-4 bg-primary text-primary-foreground">
+        <div class="container mx-auto text-center max-w-3xl">
+            <h2 class="text-4xl md:text-5xl font-bold mb-6">Ready to Transform Your Data?</h2>
+            <p class="text-xl opacity-90 mb-12 leading-relaxed">
+                Join thousands of users who are already using Fluent AI to make better decisions with their data.
+                Start your free trial today and experience the future of data intelligence.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-6 justify-center">
+                <a href="https://fluent-mu.vercel.app/sign-up" class="px-8 py-4 bg-primary-foreground text-primary font-semibold rounded-xl hover:bg-primary-foreground/90 transition-all duration-300 hover:scale-105 inline-flex items-center gap-2">
+                    Start Free Trial
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                    </svg>
+                </a>
+                <a href="https://fluent-mu.vercel.app/sign-in" class="px-8 py-4 border border-primary-foreground/20 bg-primary-foreground/10 text-primary-foreground font-semibold rounded-xl hover:bg-primary-foreground/20 transition-all duration-300 hover:scale-105">Sign In</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-16 px-4 border-t border-border">
+        <div class="container mx-auto max-w-6xl">
+            <div class="mb-8">
+                <div class="text-center">
+                    <div class="flex items-center justify-center gap-3 mb-4">
+                        <img src="./assets/fluent-logo.svg" alt="Fluent AI" class="h-12 w-auto">
+                    </div>
+                    <p class="text-muted-foreground text-sm leading-relaxed">
+                        Autonomous Data Intelligence Platform for the modern enterprise.
+                    </p>
+                </div>
+            </div>
+            <div class="pt-8 border-t border-border text-center text-sm text-muted-foreground">
+                <p>&copy; 2026 Fluent AI. Built by Matias Rodriguez.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="./script.js"></script>
+</body>
+</html>
